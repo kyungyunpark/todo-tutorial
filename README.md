@@ -20,11 +20,11 @@
 
 ### 1. 필요한 도구 설치
 
-| 도구    | 버전                | 확인 명령        |
-| ------- | ------------------- | ---------------- |
-| Git     | 아무 최신 버전      | `git --version`  |
+| 도구 | 버전 | 확인 명령 |
+| --- | --- | --- |
+| Git | 최신 버전 | `git --version` |
 | Node.js | 20.9 이상 (LTS 권장) | `node --version` |
-| bun     | 1.3.6 이상          | `bun --version`  |
+| bun | 1.3.6 이상 | `bun --version` |
 
 Next.js 16은 bun으로 실행하더라도 내부적으로 Node.js를 사용하므로 Node.js도 함께 설치해야 합니다.
 
@@ -46,6 +46,12 @@ powershell -c "irm bun.sh/install.ps1 | iex"
 git clone https://github.com/kyungyunpark/todo-tutorial.git
 cd todo-tutorial
 ```
+
+> **Windows 사용자**: 이 프로젝트는 Prettier 설정상 줄바꿈을 LF로 씁니다. Git의 `core.autocrlf`가 `true`(Windows 기본값)이면 파일이 CRLF로 받아져서, 나중에 `bun run format`을 실행했을 때 내용은 그대로인데 거의 모든 파일이 수정됨으로 표시됩니다. clone할 때 아래처럼 받으면 이 문제를 피할 수 있습니다.
+>
+> ```powershell
+> git clone -c core.autocrlf=input https://github.com/kyungyunpark/todo-tutorial.git
+> ```
 
 ### 3. 의존성 설치
 
@@ -85,6 +91,8 @@ bun run lint       # ESLint
 bun run typecheck  # tsc --noEmit
 bun run format     # Prettier 포맷팅
 ```
+
+> `bun run start`는 `bun dev`와 달리 3000번 포트가 사용 중이면 다른 포트로 넘어가지 않고 `EADDRINUSE` 에러로 종료됩니다. 이때는 `bun run start -- -p 3001`처럼 포트를 직접 지정하세요.
 
 > `bun test`가 아니라 `bun run test`로 실행해야 합니다. `bun test`는 bun 자체 테스트 러너를 실행해서 이 프로젝트의 Vitest 설정을 쓰지 않습니다.
 
